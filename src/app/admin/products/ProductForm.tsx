@@ -33,6 +33,7 @@ export function ProductForm({ initial }: Props) {
   // Variant preset (create mode only)
   const isCreate = !initial?.id;
   const defaultColors = ["Green", "Black", "White"] as const;
+  const standardColors = [...defaultColors, "Pink", "Purple"] as const;
   const defaultSizes = [
     "Youth S",
     "Youth M",
@@ -197,7 +198,7 @@ export function ProductForm({ initial }: Props) {
                 <div>
                   <div className="mb-2 text-sm font-medium">Colors</div>
                   <div className="flex flex-wrap gap-3">
-                    {defaultColors.map((c) => (
+                    {standardColors.map((c) => (
                       <label key={c} className="inline-flex items-center gap-2 text-sm">
                         <input
                           type="checkbox"
