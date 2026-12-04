@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 0.7.0 (2026-12-04)
+
+### Features
+
+* Let admins add, rename, delete, and set defaults for standard variant colours and sizes from Products → Variant options.
+* Use saved options for standard variants on new products and as suggestions when editing existing variants. Preserve existing product and order labels when a preset changes.
+
 ## 0.6.0 (2026-12-04)
 
 ### Features

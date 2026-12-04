@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
+import type { ProductVariantOption } from "@/lib/productVariantOptions";
 import type { ProductVariant } from "@/types";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 
-type Props = { productId: string };
+type Props = { productId: string; options: ProductVariantOption[] };
 
-export function VariantManager({ productId }: Props) {
+export function VariantManager({ productId, options }: Props) {
+  const sizeListId = useId();
+  const colorListId = useId();
   const [variants, setVariants] = useState<(ProductVariant & { priceInput?: string })[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -77,9 +80,19 @@ export function VariantManager({ productId }: Props) {
   return (
     <div className="mt-10">
       <h3 className="mb-3 text-lg font-semibold">Variants</h3>
+      <datalist id={sizeListId}>
+        {options.filter((option) => option.kind === "size").map((option) => (
+          <option key={option.id} value={option.label} />
+        ))}
+      </datalist>
+      <datalist id={colorListId}>
+        {options.filter((option) => option.kind === "color").map((option) => (
+          <option key={option.id} value={option.label} />
+        ))}
+      </datalist>
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
-        <Input placeholder="Size (e.g. S, M, L, YS)" value={newSize} onChange={(e) => setNewSize(e.target.value)} />
-        <Input placeholder="Color (e.g. Black)" value={newColor} onChange={(e) => setNewColor(e.target.value)} />
+        <Input list={sizeListId} placeholder="Size (e.g. S, M, L, YS)" value={newSize} onChange={(e) => setNewSize(e.target.value)} />
+        <Input list={colorListId} placeholder="Colour (e.g. Black)" value={newColor} onChange={(e) => setNewColor(e.target.value)} />
         <Input
           placeholder="Price (e.g. 22.00)"
           value={newPrice}
@@ -95,7 +108,7 @@ export function VariantManager({ productId }: Props) {
           <thead className="bg-muted/60 text-muted-foreground">
             <tr>
               <th className="px-4 py-2 text-left font-medium">Size</th>
-              <th className="px-4 py-2 text-left font-medium">Color</th>
+              <th className="px-4 py-2 text-left font-medium">Colour</th>
               <th className="px-4 py-2 text-left font-medium">Price</th>
               <th className="px-4 py-2 text-left font-medium">Active</th>
               <th className="px-4 py-2 text-left font-medium"></th>
@@ -120,6 +133,7 @@ export function VariantManager({ productId }: Props) {
                   <td className="px-4 py-2">
                     <input
                       className="w-28 rounded-md border border-border bg-background px-2 py-1 text-sm"
+                      list={sizeListId}
                       value={v.size_value ?? ""}
                       onChange={(e) =>
                         setVariants((prev) =>
@@ -132,6 +146,7 @@ export function VariantManager({ productId }: Props) {
                   <td className="px-4 py-2">
                     <input
                       className="w-32 rounded-md border border-border bg-background px-2 py-1 text-sm"
+                      list={colorListId}
                       value={v.color_value ?? ""}
                       onChange={(e) =>
                         setVariants((prev) =>

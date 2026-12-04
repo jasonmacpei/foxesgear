@@ -1,5 +1,6 @@
 import { requireAdminPage } from "@/lib/adminAuth";
 import { supabase } from "@/lib/supabaseClient";
+import { getProductVariantOptions } from "@/lib/productVariantOptions";
 import { ProductForm } from "../ProductForm";
 import { VariantManager } from "../VariantManager";
 
@@ -18,11 +19,12 @@ export default async function AdminEditProductPage({ params }: Props) {
     return <div className="rounded-md border border-border p-4 text-sm">Product not found.</div>;
   }
 
+  const variantOptions = await getProductVariantOptions();
   return (
     <div>
       <h2 className="mb-4 text-2xl font-semibold">Edit product</h2>
       <ProductForm initial={product as any} />
-      <VariantManager productId={product.id} />
+      <VariantManager productId={product.id} options={variantOptions ?? []} />
     </div>
   );
 }

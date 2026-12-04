@@ -22,14 +22,22 @@ export default async function AdminProductsPage() {
 
   return (
     <div>
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-2xl font-semibold">Products</h2>
-        <Link
-          href="/admin/products/new"
-          className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
-        >
-          New product
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/admin/products/variant-options"
+            className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+          >
+            Variant options
+          </Link>
+          <Link
+            href="/admin/products/new"
+            className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+          >
+            New product
+          </Link>
+        </div>
       </div>
       <div className="overflow-hidden rounded-lg border border-border">
         <table className="w-full text-sm">

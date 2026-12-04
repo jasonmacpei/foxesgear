@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
+import type { ProductVariantOption } from "@/lib/productVariantOptions";
 import type { Product } from "@/types";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 
 type Props = {
   initial?: Partial<Product>;
+  variantOptions?: ProductVariantOption[] | null;
 };
 
 function slugify(value: string): string {
@@ -18,7 +21,7 @@ function slugify(value: string): string {
     .replace(/(^-|-$)+/g, "");
 }
 
-export function ProductForm({ initial }: Props) {
+export function ProductForm({ initial, variantOptions }: Props) {
   const router = useRouter();
   const [name, setName] = useState(initial?.name ?? "");
   const [slug, setSlug] = useState(initial?.slug ?? "");
@@ -32,21 +35,16 @@ export function ProductForm({ initial }: Props) {
 
   // Variant preset (create mode only)
   const isCreate = !initial?.id;
-  const defaultColors = ["Green", "Black", "White"] as const;
-  const standardColors = [...defaultColors, "Pink", "Purple"] as const;
-  const defaultSizes = [
-    "Youth S",
-    "Youth M",
-    "Youth L",
-    "Adult S",
-    "Adult M",
-    "Adult L",
-    "Adult XL",
-    "Adult XXL",
-  ] as const;
-  const [usePreset, setUsePreset] = useState(true);
-  const [selectedColors, setSelectedColors] = useState<string[]>([...defaultColors]);
-  const [selectedSizes, setSelectedSizes] = useState<string[]>([...defaultSizes]);
+  const colorOptions = variantOptions?.filter((option) => option.kind === "color") ?? [];
+  const sizeOptions = variantOptions?.filter((option) => option.kind === "size") ?? [];
+  const hasPreset = colorOptions.length > 0 && sizeOptions.length > 0;
+  const [usePreset, setUsePreset] = useState(hasPreset);
+  const [selectedColors, setSelectedColors] = useState(() =>
+    colorOptions.filter((option) => option.selected_by_default).map((option) => option.label),
+  );
+  const [selectedSizes, setSelectedSizes] = useState(() =>
+    sizeOptions.filter((option) => option.selected_by_default).map((option) => option.label),
+  );
   const [variantPrice, setVariantPrice] = useState<string>("");
 
   // Auto-suggest slug from name if user hasn't typed a custom one
@@ -81,7 +79,7 @@ export function ProductForm({ initial }: Props) {
           .single();
         if (error) throw error;
         // If requested, create standard variant combinations with uniform price
-        if (usePreset && inserted?.id && selectedColors.length && selectedSizes.length) {
+        if (hasPreset && usePreset && inserted?.id && selectedColors.length && selectedSizes.length) {
           const priceCents = Math.max(0, Math.round((Number(variantPrice) || 0) * 100));
           const rows = [] as any[];
           for (const size of selectedSizes) {
@@ -188,17 +186,25 @@ export function ProductForm({ initial }: Props) {
       </label>
       {isCreate && (
         <div className="mt-4 space-y-4 rounded-lg border border-border p-4">
-          <label className="inline-flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={usePreset} onChange={(e) => setUsePreset(e.target.checked)} />
-            Create standard variants
-          </label>
-          {usePreset && (
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label className="inline-flex items-center gap-2 text-sm">
+              <input type="checkbox" disabled={!hasPreset} checked={hasPreset && usePreset} onChange={(e) => setUsePreset(e.target.checked)} />
+              Create standard variants
+            </label>
+            <Link href="/admin/products/variant-options" className="text-sm underline">Manage variant options</Link>
+          </div>
+          {!hasPreset && (
+            <p role="status" className="text-sm text-muted-foreground">
+              {variantOptions ? "Add at least one colour and one size to use standard variants." : "Standard variant options could not load. Refresh to retry."}
+            </p>
+          )}
+          {hasPreset && usePreset && (
             <>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <div className="mb-2 text-sm font-medium">Colors</div>
+                  <div className="mb-2 text-sm font-medium">Colours</div>
                   <div className="flex flex-wrap gap-3">
-                    {standardColors.map((c) => (
+                    {colorOptions.map(({ label: c }) => (
                       <label key={c} className="inline-flex items-center gap-2 text-sm">
                         <input
                           type="checkbox"
@@ -217,7 +223,7 @@ export function ProductForm({ initial }: Props) {
                 <div>
                   <div className="mb-2 text-sm font-medium">Sizes</div>
                   <div className="grid grid-cols-2 gap-3 text-sm">
-                    {defaultSizes.map((s) => (
+                    {sizeOptions.map(({ label: s }) => (
                       <label key={s} className="inline-flex items-center gap-2">
                         <input
                           type="checkbox"
