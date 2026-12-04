@@ -67,7 +67,7 @@ export default async function AdminDashboardPage({
         </div>
       </div>
 
-      <div className="rounded-lg border border-border bg-card p-4">
+      <div id="store-controls" className="rounded-lg border border-border bg-card p-4">
         <h3 className="mb-3 text-lg font-semibold">Store Controls</h3>
         <form action={updateSettings} className="space-y-4">
           <label className="flex items-center gap-3">

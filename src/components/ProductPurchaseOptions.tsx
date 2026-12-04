@@ -4,16 +4,24 @@ import { useState, useMemo } from "react";
 import { useCartStore } from "@/store/cart";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import type { UUID } from "@/types";
 import { useToast } from "@/components/ui/Toast";
 
-type Variant = { id: string; size_value: string | null; color_value: string | null; price_cents: number };
+export type ListingVariant = {
+  id: UUID;
+  size_value: string | null;
+  color_value: string | null;
+  price_cents: number;
+};
 
-export function AddToCart({
+export function ProductPurchaseOptions({
   productName,
   variants,
+  preview = false,
 }: {
   productName: string;
-  variants: Variant[];
+  variants: ListingVariant[];
+  preview?: boolean;
 }) {
   const sizeRank = (s: string): number => {
     const val = s.trim().toLowerCase();
@@ -47,15 +55,17 @@ export function AddToCart({
   const { show } = useToast();
 
   const activeVariant = useMemo(() => {
-    return variants.find((v) => (v.size_value ?? null) === size && (v.color_value ?? null) === color);
+    return variants.find(
+      (v) => (v.size_value ?? null) === size && (v.color_value ?? null) === color,
+    );
   }, [variants, size, color]);
 
   const price = activeVariant?.price_cents ?? 0;
 
   function addToCart() {
-    if (!activeVariant) return;
+    if (!activeVariant || preview) return;
     add({
-      variantId: activeVariant.id as unknown as any,
+      variantId: activeVariant.id,
       productName,
       size,
       color,
@@ -113,11 +123,9 @@ export function AddToCart({
           onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
         />
       </label>
-      <Button disabled={!activeVariant} onClick={addToCart} className="mt-2">
+      <Button disabled={preview || !activeVariant} onClick={addToCart} className="mt-2">
         Add to cart {price ? `- $${(price / 100).toFixed(2)}` : ""}
       </Button>
     </div>
   );
 }
-
-

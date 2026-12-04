@@ -13,6 +13,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           Dashboard
         </Link>
         <Link
+          href="/admin/homepage"
+          className="rounded-md border border-border px-3 py-1.5 hover:bg-muted"
+        >
+          Homepage
+        </Link>
+        <Link
           href="/admin/products"
           className="rounded-md border border-border px-3 py-1.5 hover:bg-muted"
         >
@@ -51,6 +57,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <nav className="flex flex-col gap-1 text-sm" aria-label="Admin sidebar">
             <Link href="/admin" className="rounded-md px-3 py-2 hover:bg-muted">
               Dashboard
+            </Link>
+            <Link href="/admin/homepage" className="rounded-md px-3 py-2 hover:bg-muted">
+              Homepage
             </Link>
             <Link href="/admin/products" className="rounded-md px-3 py-2 hover:bg-muted">
               Products

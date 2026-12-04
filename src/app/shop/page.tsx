@@ -43,7 +43,6 @@ export default async function ShopPage() {
         {(products ?? []).map((p) => (
           <ProductCard
             key={p.id}
-            id={p.id}
             name={p.name}
             slug={p.slug}
             description={p.description}

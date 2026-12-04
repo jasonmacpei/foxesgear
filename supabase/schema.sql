@@ -79,7 +79,9 @@ create table if not exists settings (
   pickup_info text,
   -- Store availability controls
   store_closed boolean not null default false,
-  store_closed_message text
+  store_closed_message text,
+  homepage_copy jsonb,
+  homepage_logo_path text
 );
 
 -- RLS placeholders (enable and add policies in Supabase SQL editor)

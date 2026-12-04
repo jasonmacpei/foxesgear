@@ -39,7 +39,7 @@ export default async function AdminProductsPage() {
           </Link>
         </div>
       </div>
-      <div className="overflow-hidden rounded-lg border border-border">
+      <div className="overflow-x-auto rounded-lg border border-border">
         <table className="w-full text-sm">
           <thead className="bg-muted/60 text-muted-foreground">
             <tr>
@@ -68,12 +68,23 @@ export default async function AdminProductsPage() {
                 </td>
                 <td className="px-4 py-2">{p.sort_order}</td>
                 <td className="px-4 py-2">
-                  <Link
-                    href={`/admin/products/${p.id}`}
-                    className="rounded-md border border-border px-2 py-1 text-xs hover:bg-muted"
-                  >
-                    Edit
-                  </Link>
+                  <div className="flex flex-wrap gap-2">
+                    <Link
+                      href={`/admin/products/${p.id}`}
+                      className="rounded-md border border-border px-2 py-1 text-xs hover:bg-muted"
+                    >
+                      Edit
+                    </Link>
+                    <Link
+                      href={`/admin/products/${p.id}/preview`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Preview listing for ${p.name} (opens in a new tab)`}
+                      className="rounded-md border border-border px-2 py-1 text-xs hover:bg-muted"
+                    >
+                      Preview
+                    </Link>
+                  </div>
                 </td>
               </tr>
             ))}

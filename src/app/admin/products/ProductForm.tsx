@@ -8,6 +8,7 @@ import type { ProductVariantOption } from "@/lib/productVariantOptions";
 import type { Product } from "@/types";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
+import { ProductImageViewer } from "./ProductImageViewer";
 
 type Props = {
   initial?: Partial<Product>;
@@ -167,7 +168,7 @@ export function ProductForm({ initial, variantOptions }: Props) {
         </div>
         <div className="flex items-end">
           {imageUrl ? (
-            <img src={imageUrl} alt="Preview" className="h-24 w-24 rounded-md border border-border object-cover" />
+            <ProductImageViewer imageUrl={imageUrl} name={name} />
           ) : (
             <div className="grid h-24 w-24 place-items-center rounded-md border border-dashed border-border text-xs text-muted-foreground">
               No image

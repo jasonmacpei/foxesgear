@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 0.8.0 (2026-12-04)
+
+### Features
+
+* Add an admin Homepage editor for storefront copy and the main logo, with an option to restore the original logo.
+* Let admins preview the saved shop card and product detail page, including inactive products, and open the full-size photo from the product edit page.
+
+### Fixes
+
+* Show the full product image on the storefront detail page and its admin preview.
+
 ## 0.7.0 (2026-12-04)
 
 ### Features
